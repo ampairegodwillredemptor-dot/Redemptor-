@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#fff9ef" />
+  <meta name="description" content="Need a laugh? Get a fresh random joke, one click at a time." />
+  <title>Jest a Sec — Random Joke Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Jest a Sec home"><span class="brand-icon">☺</span><span>jest<span class="brand-light">asec</span></span></a>
+      <span class="top-note"><span class="status-dot"></span> FRESH LAUGHS, ON DEMAND</span>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span>✳</span> YOUR DAILY DOSE OF DAD JOKES</p>
+        <h1 id="page-title">A little laugh<br />goes a <span>long way.</span></h1>
+        <p class="intro">Take a tiny break. We found you something funny.</p>
+      </div>
+      <div class="doodle doodle-spark">✳</div>
+      <div class="doodle doodle-smile">☺</div>
+      <div class="doodle doodle-squiggle">〰</div>
+    </section>
+
+    <section class="joke-card" aria-live="polite" aria-atomic="true">
+      <div class="card-top"><span class="joke-label"><span class="label-icon">✦</span> RANDOM JOKE</span><span class="joke-number" id="jokeNumber">#001</span></div>
+      <div class="joke-content" id="jokeContent">
+        <p class="setup" id="setup">Why don't scientists trust atoms?</p>
+        <p class="punchline" id="punchline">Because they make up everything!</p>
+      </div>
+      <div class="card-bottom"><span class="api-credit">Powered by <a href="https://official-joke-api.appspot.com/" target="_blank" rel="noopener noreferrer">Official Joke API</a></span><button class="icon-action" id="copyBtn" aria-label="Copy joke" title="Copy joke">▢</button></div>
+    </section>
+
+    <div class="actions"><button class="new-joke" id="newJokeBtn"><span class="button-emoji">↻</span><span id="buttonText">Get me a joke</span><span class="button-arrow">→</span></button><button class="share-button" id="shareBtn" aria-label="Share this joke" title="Share this joke">↗</button></div>
+    <p class="hint" id="hint">Go on, send it to someone who needs a smile.</p>
+    <footer><span>Made for the plot twist in your day <span class="footer-heart">♥</span></span><span class="footer-dot">·</span><span>No joke left behind.</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
