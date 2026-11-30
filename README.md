@@ -1,17 +1,28 @@
-# Jest a Sec — Random Joke Generator
+# Flowdesk
 
-A cheerful, responsive random joke generator using the [Official Joke API](https://official-joke-api.appspot.com/). Click **Get me a joke** to fetch a fresh two-part joke. You can also copy or share the current joke.
+A polished B2B workspace combining CRM, project management, task tracking, and analytics.
+
+## Included demo features
+
+- Unified workspace overview with KPIs and recent activity
+- Sales pipeline with a Kanban-style CRM view
+- Project tracking with owners, progress, status, and due dates
+- Personal task view
+- Revenue, pipeline, and category analytics
+- Responsive desktop and mobile navigation
+- Create modal and interactive controls
+- Search feedback and toast notifications
 
 ## Run locally
 
-Open `index.html` in a browser, or serve the project with a static server:
+No build step or package install is required:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Then visit `http://localhost:8000`.
+Visit `http://localhost:8000`.
 
-## API
+## Status
 
-The app requests `https://official-joke-api.appspot.com/random_joke` directly from the browser. No API key or backend is required. An internet connection is needed to fetch new jokes. A sample joke is shown on page load so the app is not blank before the first request.
+This repository is a front-end MVP using local demo data. Production use requires authentication, a database, server-side authorization, CRM integrations, and persisted project/task records.

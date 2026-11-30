@@ -1,77 +1,43 @@
-const API_URL = 'https://official-joke-api.appspot.com/random_joke';
-const setupEl = document.getElementById('setup');
-const punchlineEl = document.getElementById('punchline');
-const contentEl = document.getElementById('jokeContent');
-const button = document.getElementById('newJokeBtn');
-const buttonText = document.getElementById('buttonText');
-const jokeNumber = document.getElementById('jokeNumber');
-const toastEl = document.getElementById('toast');
-let jokeCount = 1;
-let toastTimer;
-
-function showToast(message) {
-  toastEl.textContent = message;
-  toastEl.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+const deals=[
+ {name:'Acme Corp expansion',stage:'Qualified',value:'$42,000',company:'AC',color:'coral'},
+ {name:'Nimbus annual plan',stage:'Qualified',value:'$28,500',company:'NB',color:'blue'},
+ {name:'Vertex onboarding',stage:'Proposal',value:'$36,000',company:'VX',color:'green'},
+ {name:'Luma platform renewal',stage:'Negotiation',value:'$54,000',company:'LM',color:'violet'},
+ {name:'Atlas enterprise',stage:'Negotiation',value:'$68,000',company:'AT',color:'coral'},
+ {name:'Helix team plan',stage:'Closing',value:'$31,500',company:'HX',color:'blue'}
+];
+const activities=[
+ {initial:'AK',type:'coral',name:'Aiden Kim',text:'Moved Atlas Enterprise to Negotiation',time:'12 minutes ago'},
+ {initial:'JR',type:'blue',name:'Jules Rivera',text:'Completed 3 tasks in Website Redesign',time:'38 minutes ago'},
+ {initial:'SL',type:'green',name:'Sam Lee',text:'Added a new note to Acme Corp',time:'1 hour ago'},
+ {initial:'MK',type:'violet',name:'Maya Kim',text:'Shared the Revenue Forecast report',time:'2 hours ago'}
+];
+const projects=[
+ {name:'Website redesign',icon:'◫',member:'Jules Rivera',initial:'JR',progress:72,status:'On track',statusClass:'on',due:'Oct 24'},
+ {name:'Mobile app launch',icon:'◆',member:'Sam Lee',initial:'SL',progress:48,status:'At risk',statusClass:'risk',due:'Oct 28'},
+ {name:'Q4 campaign',icon:'✦',member:'Aiden Kim',initial:'AK',progress:91,status:'In review',statusClass:'review',due:'Nov 02'},
+ {name:'Customer portal',icon:'◎',member:'Noah Smith',initial:'NS',progress:63,status:'On track',statusClass:'on',due:'Nov 08'}
+];
+const pipeline=[{label:'Lead',value:'$96k',height:'82',hot:''},{label:'Qualified',value:'$74k',height:'68',hot:''},{label:'Proposal',value:'$58k',height:'54',hot:''},{label:'Negotiation',value:'$38k',height:'42',hot:'hot'},{label:'Closing',value:'$18k',height:'30',hot:'hot'}];
+const toastEl=document.getElementById('toast');let toastTimer;
+function toast(message){toastEl.textContent=message;toastEl.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastEl.classList.remove('show'),2200)}
+function pipelineMarkup(){return pipeline.map(p=>`<div class="pipe-stage"><div class="pipe-bar-wrap"><div class="pipe-bar ${p.hot}" style="height:${p.height}%"><strong>${p.value}</strong></div></div><span class="pipe-label">${p.label}</span></div>`).join('')}
+function activityMarkup(){return activities.map(a=>`<div class="activity-row"><span class="avatar ${a.type}">${a.initial}</span><div class="activity-text"><strong>${a.name}</strong><p>${a.text}</p><small>${a.time}</small></div></div>`).join('')}
+function projectMarkup(){return projects.map(p=>`<div class="project-row"><div class="project-name"><span class="project-icon">${p.icon}</span>${p.name}</div><div class="project-member"><span class="avatar ${p.initial==='JR'?'blue':p.initial==='SL'?'green':p.initial==='AK'?'coral':'violet'}">${p.initial}</span>${p.member}</div><div class="progress-mini"><i style="--progress:${p.progress}%"></i><span>${p.progress}%</span></div><span class="status-tag ${p.statusClass}">${p.status}</span><time>${p.due}</time></div>`).join('')}
+document.getElementById('pipelineChart').innerHTML=pipelineMarkup();document.getElementById('activityList').innerHTML=activityMarkup();document.getElementById('projectTable').innerHTML=projectMarkup();
+function placeholderData(view){
+ if(view==='crm')return {title:'CRM',subtitle:'Manage contacts and move every opportunity forward.',toolbar:'Deal pipeline',body:`<div class="kanban">${['Lead','Qualified','Proposal','Negotiation'].map((stage,i)=>`<div class="kanban-col"><h3>${stage}<span>${i===0?2:i===1?3:i===2?2:1}</span></h3>${deals.filter(d=>d.stage===stage).map(d=>`<div class="deal-card"><strong>${d.name}</strong><p>${d.company==='AC'?'Acme Corporation':d.company==='NB'?'Nimbus Inc.':d.company==='VX'?'Vertex Labs':d.company==='LM'?'Luma Systems':'Atlas Group'}</p><small>${d.value}</small></div>`).join('')||'<div class="deal-card"><strong>Unassigned opportunity</strong><p>Move a deal into this stage</p><small>—</small></div>'}</div>`).join('')}</div>`};
+ if(view==='projects')return {title:'Projects',subtitle:'Plan work, track progress, and keep teams aligned.',toolbar:'All projects',body:`<table class="data-table"><thead><tr><th>PROJECT</th><th>OWNER</th><th>PROGRESS</th><th>STATUS</th><th>DUE</th></tr></thead><tbody>${projects.map(p=>`<tr><td><span class="table-name"><span class="project-icon">${p.icon}</span>${p.name}</span></td><td>${p.member}</td><td><div class="progress-mini"><i style="--progress:${p.progress}%"></i><span>${p.progress}%</span></div></td><td><span class="status-tag ${p.statusClass}">${p.status}</span></td><td>${p.due}</td></tr>`).join('')}</tbody></table>`};
+ if(view==='tasks')return {title:'My tasks',subtitle:'Focus on what matters and keep work moving.',toolbar:'12 open tasks',body:`<table class="data-table"><thead><tr><th>TASK</th><th>PROJECT</th><th>PRIORITY</th><th>DUE</th></tr></thead><tbody>${[['Review homepage wireframes','Website redesign','High','Today'],['Prepare renewal deck','Account expansion','High','Today'],['Approve campaign copy','Q4 campaign','Medium','Tomorrow'],['Update onboarding checklist','Customer portal','Low','Oct 24']].map(t=>`<tr><td><span class="table-name"><input type="checkbox" style="accent-color:#6558d9"/> ${t[0]}</span></td><td>${t[1]}</td><td><span class="status-tag ${t[2]==='High'?'risk':t[2]==='Medium'?'review':'on'}">${t[2]}</span></td><td>${t[3]}</td></tr>`).join('')}</tbody></table>`};
+ if(view==='analytics')return {title:'Analytics',subtitle:'Turn workspace activity into clear business decisions.',toolbar:'This month',body:`<div class="analytics-grid"><section class="panel chart-panel"><div class="panel-head"><div><h2>Revenue performance</h2><p>Booked revenue over time</p></div><strong style="font-size:12px">$64.2k</strong></div><div class="line-chart"><svg viewBox="0 0 500 220" preserveAspectRatio="none"><defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7770bf" stop-opacity=".22"/><stop offset="1" stop-color="#7770bf" stop-opacity="0"/></linearGradient></defs><path d="M0 180 C60 160,85 168,125 145 S195 155,230 118 S300 130,340 94 S410 108,500 35 L500 220 L0 220 Z" fill="url(#fill)"/><path d="M0 180 C60 160,85 168,125 145 S195 155,230 118 S300 130,340 94 S410 108,500 35" fill="none" stroke="#7770bf" stroke-width="3"/><g fill="#7770bf"><circle cx="0" cy="180" r="4"/><circle cx="125" cy="145" r="4"/><circle cx="230" cy="118" r="4"/><circle cx="340" cy="94" r="4"/><circle cx="500" cy="35" r="4"/></g></svg></div></section><section class="panel breakdown-panel"><div class="panel-head"><div><h2>Pipeline by value</h2><p>Active opportunities</p></div></div><div class="breakdown-list">${[['Enterprise','68%','#7770bf'],['Mid-market','54%','#67a38a'],['Small business','41%','#d5a36b'],['New business','29%','#b4b0cf']].map(r=>`<div class="breakdown-row"><div><span>${r[0]}</span><strong>${r[1]}</strong></div><i style="--w:${r[1]};--c:${r[2]}"></i></div>`).join('')}</div></section></div>`};
+ return null;
 }
-
-async function getJoke() {
-  button.disabled = true;
-  buttonText.textContent = 'Finding a good one…';
-  contentEl.classList.add('loading');
-  try {
-    const response = await fetch(API_URL, { headers: { Accept: 'application/json' } });
-    if (!response.ok) throw new Error(`Joke service returned ${response.status}`);
-    const joke = await response.json();
-    if (!joke.setup || !joke.punchline) throw new Error('The joke response was incomplete.');
-    setupEl.textContent = joke.setup;
-    punchlineEl.textContent = joke.punchline;
-    jokeCount += 1;
-    jokeNumber.textContent = `#${String(jokeCount).padStart(3, '0')}`;
-    document.getElementById('hint').textContent = 'Go on, send it to someone who needs a smile.';
-  } catch (error) {
-    document.getElementById('hint').textContent = 'Could not reach the joke service. Check your connection and try again.';
-    showToast('Oops! The jokes are taking a break. Try again in a moment.');
-    console.error('Unable to fetch a joke:', error);
-  } finally {
-    button.disabled = false;
-    buttonText.textContent = 'Get me a joke';
-    contentEl.classList.remove('loading');
-  }
-}
-
-function currentJoke() {
-  return `${setupEl.textContent}\n${punchlineEl.textContent}`;
-}
-
-async function copyJoke() {
-  try {
-    await navigator.clipboard.writeText(currentJoke());
-    showToast('Joke copied to clipboard!');
-  } catch {
-    showToast('Clipboard access is unavailable in this browser.');
-  }
-}
-
-async function shareJoke() {
-  const text = currentJoke();
-  if (navigator.share) {
-    try {
-      await navigator.share({ title: 'A joke for you — Jest a Sec', text });
-    } catch (error) {
-      if (error.name !== 'AbortError') showToast('Could not share this joke.');
-    }
-  } else {
-    try {
-      await navigator.clipboard.writeText(text);
-      showToast('Joke copied — share it with a friend!');
-    } catch {
-      showToast('Sharing is not available in this browser.');
-    }
-  }
-}
-
-button.addEventListener('click', getJoke);
-document.getElementById('copyBtn').addEventListener('click', copyJoke);
-document.getElementById('shareBtn').addEventListener('click', shareJoke);
+function renderView(view){if(view==='overview')return;const d=placeholderData(view);if(!d)return;document.getElementById(`${view}View`).innerHTML=`<div class="placeholder-hero"><p class="date">NORTHSTAR LABS WORKSPACE</p><h1>${d.title}</h1><p class="subtitle">${d.subtitle}</p></div><section class="workspace-panel"><div class="workspace-toolbar"><div><h2>${d.toolbar}</h2><p>Updated just now</p></div><button class="secondary-button" data-open-create>＋ Add new</button></div>${d.body}</section>`}
+function goTo(view){document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.view===view));document.querySelectorAll('.favorite').forEach(n=>n.classList.toggle('active',n.dataset.view===view));document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(`${view}View`).classList.add('active');renderView(view);document.getElementById('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'})}
+['crm','projects','tasks','analytics'].forEach(renderView);
+function openModal(title='Create something new',text='Choose what you’d like to add to your workspace.'){document.getElementById('modalTitle').textContent=title;document.getElementById('modalText').textContent=text;document.getElementById('modalBackdrop').classList.add('open')}
+function closeModal(){document.getElementById('modalBackdrop').classList.remove('open')}
+document.addEventListener('click',(event)=>{const nav=event.target.closest('[data-view]');if(nav)goTo(nav.dataset.view);if(event.target.closest('[data-open-create]')||event.target.id==='newBtn')openModal();const create=event.target.closest('[data-create]');if(create){closeModal();toast(`${create.dataset.create} created in your workspace`)}});
+document.getElementById('modalClose').addEventListener('click',closeModal);document.getElementById('modalBackdrop').addEventListener('click',e=>{if(e.target.id==='modalBackdrop')closeModal()});document.getElementById('mobileMenu').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));document.getElementById('inviteBtn').addEventListener('click',()=>toast('Invite link copied to clipboard'));document.getElementById('helpBtn').addEventListener('click',()=>toast('Help center opened'));document.getElementById('bellBtn').addEventListener('click',()=>toast('You’re all caught up'));document.getElementById('calendarBtn')?.addEventListener('click',()=>toast('October calendar selected'));
+document.getElementById('globalSearch').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.value.trim())toast(`Searching for “${e.target.value.trim()}”`) });
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.prevent.preventDefault?.();document.getElementById('globalSearch').focus();}});

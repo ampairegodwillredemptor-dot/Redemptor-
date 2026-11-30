@@ -1,48 +1,79 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#fff9ef" />
-  <meta name="description" content="Need a laugh? Get a fresh random joke, one click at a time." />
-  <title>Jest a Sec — Random Joke Generator</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6f7fb" />
+  <title>Flowdesk — CRM, Projects & Analytics</title>
+  <meta name="description" content="A unified workspace for sales, projects, teams, and business analytics." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <main class="page-shell">
-    <header class="topbar">
-      <a class="brand" href="#home" aria-label="Jest a Sec home"><span class="brand-icon">☺</span><span>jest<span class="brand-light">asec</span></span></a>
-      <span class="top-note"><span class="status-dot"></span> FRESH LAUGHS, ON DEMAND</span>
-    </header>
-
-    <section class="hero" aria-labelledby="page-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span>✳</span> YOUR DAILY DOSE OF DAD JOKES</p>
-        <h1 id="page-title">A little laugh<br />goes a <span>long way.</span></h1>
-        <p class="intro">Take a tiny break. We found you something funny.</p>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">F</span><span>flowdesk</span></a>
+      <button class="workspace-switcher"><span class="workspace-logo">N</span><span><strong>Northstar Labs</strong><small>Business workspace</small></span><span class="chevron">⌄</span></button>
+      <nav class="nav-main" aria-label="Main navigation">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">⌂</span>Overview</button>
+        <button class="nav-item" data-view="crm"><span class="nav-icon">◎</span>CRM<span class="nav-pill">8</span></button>
+        <button class="nav-item" data-view="projects"><span class="nav-icon">◫</span>Projects</button>
+        <button class="nav-item" data-view="tasks"><span class="nav-icon">✓</span>My tasks<span class="nav-pill pale">12</span></button>
+        <button class="nav-item" data-view="analytics"><span class="nav-icon">⌁</span>Analytics</button>
+      </nav>
+      <p class="nav-heading">FAVORITES</p>
+      <nav class="nav-favorites">
+        <button class="favorite" data-view="projects"><i class="dot violet"></i>Website redesign</button>
+        <button class="favorite" data-view="crm"><i class="dot amber"></i>Enterprise pipeline</button>
+        <button class="favorite" data-view="analytics"><i class="dot teal"></i>Revenue forecast</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="invite-button" id="inviteBtn"><span>＋</span> Invite teammates</button>
+        <div class="profile"><span class="avatar avatar-maya">MK</span><span><strong>Maya Kim</strong><small>Workspace admin</small></span><button aria-label="Profile options">•••</button></div>
       </div>
-      <div class="doodle doodle-spark">✳</div>
-      <div class="doodle doodle-smile">☺</div>
-      <div class="doodle doodle-squiggle">〰</div>
-    </section>
+    </aside>
 
-    <section class="joke-card" aria-live="polite" aria-atomic="true">
-      <div class="card-top"><span class="joke-label"><span class="label-icon">✦</span> RANDOM JOKE</span><span class="joke-number" id="jokeNumber">#001</span></div>
-      <div class="joke-content" id="jokeContent">
-        <p class="setup" id="setup">Why don't scientists trust atoms?</p>
-        <p class="punchline" id="punchline">Because they make up everything!</p>
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+        <label class="search"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search contacts, deals, projects…" /><kbd>⌘ K</kbd></label>
+        <div class="top-actions"><button class="help" id="helpBtn">?</button><button class="bell" id="bellBtn">♢<i></i></button><button class="new-button" id="newBtn"><span>＋</span> New <b>⌄</b></button></div>
+      </header>
+
+      <div class="page">
+        <section class="view active" id="overviewView">
+          <div class="page-heading">
+            <div><p class="date">MONDAY, OCTOBER 21</p><h1>Good morning, Maya <span>✦</span></h1><p class="subtitle">Here’s what’s happening across your workspace.</p></div>
+            <div class="heading-actions"><button class="icon-button" id="calendarBtn">▦</button><button class="secondary-button">This month <span>⌄</span></button></div>
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric-card"><div class="metric-head"><span>PIPELINE VALUE</span><span class="trend positive">↗ 12.8%</span></div><strong>$284,500</strong><p>Across 42 active deals</p><div class="metric-chart bars" aria-hidden="true"><i style="height:38%"></i><i style="height:52%"></i><i style="height:46%"></i><i style="height:65%"></i><i style="height:58%"></i><i style="height:72%"></i><i style="height:64%"></i><i style="height:88%"></i></div></article>
+            <article class="metric-card"><div class="metric-head"><span>WON THIS MONTH</span><span class="trend positive">↗ 8.2%</span></div><strong>$64,200</strong><p>18 deals closed</p><div class="progress-track"><i style="width:72%"></i></div><small class="goal">72% of $89k goal</small></article>
+            <article class="metric-card"><div class="metric-head"><span>ACTIVE PROJECTS</span><span class="mini-status">ON TRACK</span></div><strong>12</strong><p>4 due this month</p><div class="avatar-stack"><span class="avatar coral">AK</span><span class="avatar blue">JR</span><span class="avatar green">SL</span><span class="avatar more">+9</span></div></article>
+            <article class="metric-card"><div class="metric-head"><span>TEAM CAPACITY</span><span class="trend neutral">74%</span></div><strong>31h</strong><p>Available this week</p><div class="capacity"><span></span><span></span><span></span><span></span><span></span><span class="empty"></span></div><small class="goal">Healthy utilization</small></article>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel pipeline-panel"><div class="panel-head"><div><h2>Deal pipeline</h2><p>Current opportunities by stage</p></div><button class="text-button" data-view="crm">View CRM <span>→</span></button></div><div class="pipeline-chart" id="pipelineChart"></div></section>
+            <section class="panel activity-panel"><div class="panel-head"><div><h2>Recent activity</h2><p>Updates across your workspace</p></div><button class="dots">•••</button></div><div class="activity-list" id="activityList"></div></section>
+          </div>
+
+          <section class="panel projects-panel"><div class="panel-head"><div><h2>Priority projects</h2><p>Projects that need your attention</p></div><button class="text-button" data-view="projects">View all <span>→</span></button></div><div class="project-table" id="projectTable"></div></section>
+        </section>
+
+        <section class="view" id="crmView"></section>
+        <section class="view" id="projectsView"></section>
+        <section class="view" id="tasksView"></section>
+        <section class="view" id="analyticsView"></section>
       </div>
-      <div class="card-bottom"><span class="api-credit">Powered by <a href="https://official-joke-api.appspot.com/" target="_blank" rel="noopener noreferrer">Official Joke API</a></span><button class="icon-action" id="copyBtn" aria-label="Copy joke" title="Copy joke">▢</button></div>
-    </section>
+    </main>
+  </div>
 
-    <div class="actions"><button class="new-joke" id="newJokeBtn"><span class="button-emoji">↻</span><span id="buttonText">Get me a joke</span><span class="button-arrow">→</span></button><button class="share-button" id="shareBtn" aria-label="Share this joke" title="Share this joke">↗</button></div>
-    <p class="hint" id="hint">Go on, send it to someone who needs a smile.</p>
-    <footer><span>Made for the plot twist in your day <span class="footer-heart">♥</span></span><span class="footer-dot">·</span><span>No joke left behind.</span></footer>
-  </main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="modalBackdrop"><div class="modal"><button class="modal-close" id="modalClose">×</button><span class="modal-icon" id="modalIcon">＋</span><h2 id="modalTitle">Create something new</h2><p id="modalText">Choose what you’d like to add to your workspace.</p><div class="create-grid"><button data-create="Deal"><span>◎</span><strong>New deal</strong><small>Add a sales opportunity</small></button><button data-create="Project"><span>◫</span><strong>New project</strong><small>Start a team initiative</small></button><button data-create="Task"><span>✓</span><strong>New task</strong><small>Add work to your list</small></button></div></div></div>
   <script src="app.js"></script>
 </body>
 </html>
